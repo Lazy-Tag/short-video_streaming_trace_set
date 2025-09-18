@@ -24,11 +24,14 @@ We use [`saturatr`](https://dl.acm.org/doi/10.1145/2486001.2486010)to capture ne
 - **Overall dataset**  
   - 90 multi-path trace pairs in total  
   - Classified into three categories of access-link constraints (details in paper):  
-    1. Neither Wi-Fi nor LTE constrained  
+    1. Neither Wi-Fi nor LTE is constrained  
     2. One access link constrained  
-    3. Both access links constrained  
-
+    3. Both access links are constrained
 ---
 
 ## RTT Settings
 We extract **50,000 Wi-Fi RTTs (wifi_rtt)** and **50,000 LTE RTTs (lte_rtt)** from large-scale **production logs of Douyin**.  
+
+## Usage
+- Each trace file records **per-packet send/receive events** for Wi-Fi and LTE.  
+- You can use [`mpshell`](https://github.com/yangfurong/mahimahi_mpshell) to simulate the multi-path network environment using the traces in this dataset. 
