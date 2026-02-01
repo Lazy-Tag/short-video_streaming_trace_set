@@ -1,37 +1,72 @@
 # Amphi Multi-Path Trace Set
 
 ## Overview
-This repository provides the **Amphi multi-path network trace set**, designed for evaluating multipath QUIC (MPQUIC) and related protocols under diverse real-world scenarios.  
-The dataset includes **90 multi-path traces** covering heterogeneous Wi-Fi and cellular conditions, supporting reproducible experiments for short-video streaming and other latency-sensitive applications.
 
----
+This repository provides the **Amphi trace set** for evaluating short-video streaming under user-swipe and network-induced uncertainty.
 
-## Trace Collection
-We use [`saturatr`](https://dl.acm.org/doi/10.1145/2486001.2486010)to capture network link traces under diverse network conditions.  
+It contains:
 
-- **Scenarios (10 total)**  
-  1. Static environments: *home, office, café, railway station*  
-  2. Congested hotspots: *airport, shopping mall*  
-  3. Low-speed mobility: *campus walking, office walking*  
-  4. Medium-speed mobility: *subway*  
-  5. High-speed mobility: *high-speed rail*  
+- **Network traces**: **90 multi-path trace pairs** (Wi-Fi + cellular) across 10 scenarios.
+- **RTT traces**: Wi-Fi / cellular RTT samples extracted from large-scale production short-video logs.
+- **Swipe traces**: per-video viewing-time (swipe-time) distributions for modeling user swiping behavior in short-video streaming.
 
-- **Per scenario**  
-  - 3 Wi-Fi traces × 3 cellular traces  
-  - Each trace lasts **120 seconds**  
-  - Combining Wi-Fi and cellular traces yields **9 multi-path pairs per scenario**
 
-- **Overall dataset**  
-  - 90 multi-path trace pairs in total  
-  - Classified into three categories of access-link constraints (details in paper):  
-    1. Neither Wi-Fi nor cellular is constrained  
-    2. One access link constrained  
-    3. Both access links are constrained
----
+## Repository Structure
 
-## RTT Settings
-We extract **50,000 Wi-Fi RTTs (wifi_rtt)** and **50,000 cellular RTTs (lte_rtt)** from large-scale **production logs of Douyin**.  
+```text
+.
+├── network_trace/
+│   ├── airport/
+│   ├── beijingxi/
+│   ├── cafe_static/
+│   ├── high_speed_rail/
+│   ├── home_static/
+│   ├── mail/
+│   ├── office_static/
+│   ├── office_walking/
+│   ├── school_walking/
+│   ├── subway/
+│   ├── wifi_rtt/
+│   └── lte_rtt/
+└── swipe_trace/
+    ├── video_1.txt
+    ├── ...
+    └── video_100.txt
+```
 
-## Usage
-- Each trace file records **per-packet send/receive events** for Wi-Fi and cellular.  
-- You can use [`mpshell`](https://github.com/yangfurong/mahimahi_mpshell) to simulate the multi-path network environment using the traces in this dataset. 
+## Network Traces
+
+### Trace Collection
+
+We use saturatr to capture access-link behavior under diverse network conditions.
+
+### Scenarios
+
+- Static environments: home, office, café, railway station
+- Congested hotspots: airport, shopping mall
+- Low-speed mobility: campus walking, office walking
+- Medium-speed mobility: subway
+- High-speed mobility: high-speed rail
+
+### Per Scenario
+
+- 3 Wi-Fi traces × 3 cellular traces
+- Each trace lasts 120 seconds
+- Pairing Wi-Fi and cellular yields 9 multi-path trace pairs per scenario
+
+## RTT Traces
+
+To emulate realistic propagation delays, we extract:
+
+- 50,000 Wi-Fi RTT samples in network_trace/wifi_rtt/
+- 50,000 cellular RTT samples in network_trace/lte_rtt/
+
+These samples are derived from large-scale production short-video logs and reflect RTT heterogeneity between Wi-Fi and cellular.
+
+## Swipe Traces
+
+To model user swiping in short-video streaming, we derive swipe-time (viewing-time) distributions from large-scale production short-video logs.
+
+- We select the top 100 most-viewed videos.
+- Each swipe_trace/video_k.txt stores the swipe-time distribution for video k.
+
