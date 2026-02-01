@@ -17,13 +17,13 @@ It contains:
 .
 ├── network_trace/
 │   ├── airport/
-│   ├── beijingxi/
 │   ├── cafe_static/
 │   ├── high_speed_rail/
 │   ├── home_static/
 │   ├── mail/
 │   ├── office_static/
 │   ├── office_walking/
+│   ├── railway_station/
 │   ├── school_walking/
 │   ├── subway/
 │   ├── wifi_rtt/
