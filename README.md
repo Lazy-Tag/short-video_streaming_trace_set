@@ -1,4 +1,4 @@
-# Amphi Multi-Path Trace Set
+# Amphi Trace Set
 
 ## Overview
 
