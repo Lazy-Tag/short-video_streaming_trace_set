@@ -34,7 +34,7 @@ It contains:
     └── video_100.txt
 ```
 
-## Network Traces
+## Bandwidth Traces
 
 ### Trace Collection
 
@@ -54,7 +54,7 @@ We use saturatr to capture access-link behavior under diverse network conditions
 - Each trace lasts 120 seconds
 - Pairing Wi-Fi and cellular yields 9 multi-path trace pairs per scenario
 
-## RTT Traces
+## RTT Distributions
 
 To emulate realistic propagation delays, we extract:
 
@@ -63,9 +63,11 @@ To emulate realistic propagation delays, we extract:
 
 These samples are derived from large-scale production short-video logs and reflect RTT heterogeneity between Wi-Fi and cellular.
 
-## Swipe Traces
+## Swipe Distributions
 
 To model user swiping in short-video streaming, we derive swipe-time (viewing-time) distributions from large-scale production short-video logs.
+
+To protect proprietary data assets, we only release the swipe distributions of the top 100 most-viewed videos in the dataset. The full dataset can be made available upon request by contacting the paper authors.
 
 - We select the top 100 most-viewed videos.
 - Each swipe_trace/video_k.txt stores the swipe-time distribution for video k.
