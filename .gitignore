@@ -26,6 +26,3 @@
 !/figures/total_views_hist.png
 !/figures/watch_duration_hist.pdf
 !/figures/watch_duration_hist.png
-
-# Local import source; the published copy uses the unversioned layout above.
-/network_trace/datasets/

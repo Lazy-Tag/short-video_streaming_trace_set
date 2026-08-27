@@ -14,25 +14,22 @@ network, or geographic identifiers.
 
 | Input | Count | Duration |
 | --- | ---: | ---: |
-| Wi-Fi paths | 156 | 120.062–227.427 s |
-| Cellular paths | 83 | 120.093–227.153 s |
-| All network paths | 239 | 120.062–227.427 s |
-| Eligible Wi-Fi + cellular pairs | 89 | Pair-dependent |
+| Wi-Fi paths | 56 | 120.569–234.984 s |
+| Cellular paths | 33 | 120.679–234.585 s |
+| All network paths | 89 | 120.569–234.984 s |
 | Switch histograms | 100 | 10.169–29.967 s video duration |
 
-The 239 count refers to individual path traces. Applying the pairing and
-bandwidth-filtering procedure used for the distribution analysis yields 89
-eligible Wi-Fi + cellular experiment pairs. Path IDs are unique only within one
-access type; the raw dataset does not encode source identifiers or pair mappings.
+Path IDs are unique only within one access type. The published bundle contains
+individual path traces and does not encode source identifiers or Wi-Fi/cellular
+pair mappings.
 
 ## Repository layout
 
 ```text
-network_trace/
+trace_set/
 ├── wifi/<id>.{down,up,rtt}
-└── cellular/<id>.{down,up,rtt}
-swipe_trace/
-└── video_<id>.txt
+├── cellular/<id>.{down,up,rtt}
+└── switch_trace/video_<id>.txt
 figures/
 ├── bbb_trace_bandwidth_cdf.{pdf,png}
 ├── bbb_trace_rtt_mean_cdf.{pdf,png}
@@ -98,20 +95,12 @@ seconds. Every remaining row is `<viewing_time_seconds> <observation_count>`.
 These files contain aggregate counts only; raw event records and mappings to
 source videos are not included.
 
-## Trace construction
+## Bundle composition
 
-The 239-path corpus was converted from anonymized request-rate and RTT events
-using the following deterministic rules:
-
-- concurrent request rates are aggregated with 1500-byte packet accounting;
-- candidate windows are split after an idle gap longer than 4 seconds;
-- a candidate must contain at least 80 requests;
-- retained windows are 120–240 seconds long, with 180 seconds as the target;
-- median request bandwidth must be at least 0.3 Mbps and average bandwidth at
-  least 0.5 Mbps;
-- RTT is sampled on a fixed 1000 ms grid using the median active observation
-  and forward filling; candidates with an internal RTT gap over 10 seconds are
-  rejected.
+The published bundle is the original 89-path corpus, repackaged into a
+consistent triplet for every anonymous Wi-Fi or cellular path. It contains only
+relative packet timestamps, relative RTT samples, and aggregate switch
+histograms. Raw collection events and source metadata are not included.
 
 ## Trace distribution analysis
 
@@ -130,12 +119,12 @@ PDF.
 Cellular paths are concentrated at lower average bandwidth than Wi-Fi paths.
 Combining the two access types shifts the aggregate distribution substantially
 to the right. Under the pairing and filtering used for this analysis, the
-239 individual path traces produce 89 eligible multi-path pairs. The stronger
-individual path exceeds the 4.3 Mbps maximum-bitrate reference in 36.0% of
-these pairs; aggregating both paths raises that fraction to 62.9%. Wi-Fi and
-cellular cover broadly similar average-RTT ranges, but Wi-Fi has a substantially
-longer RTT-variation tail. Together, the plots expose heterogeneity across
-paths and over time that an adaptive multi-path scheduler must handle.
+stronger individual path exceeds the 4.3 Mbps maximum-bitrate reference in
+36.0% of analyzed cases; aggregating both paths raises that fraction to 62.9%.
+Wi-Fi and cellular cover broadly similar average-RTT ranges, but Wi-Fi has a
+substantially longer RTT-variation tail. Together, the plots expose
+heterogeneity across paths and over time that an adaptive multi-path scheduler
+must handle.
 
 ### User-switch distributions
 
