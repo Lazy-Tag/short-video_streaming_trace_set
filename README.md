@@ -1,58 +1,38 @@
 # Amphi Trace Set
 
-Amphi Trace Set provides reproducible network and user-switch inputs for
-evaluating short-video streaming over Wi-Fi and cellular paths. The repository
-contains one self-contained dataset bundle with network packet traces,
-time-varying RTT, and aggregate viewing-time histograms.
+Amphi Trace Set provides anonymized network-condition and user-swipe traces for reproducible evaluation of short-video streaming over Wi-Fi and cellular networks.
 
-Only anonymized experiment inputs are published. Trace names are opaque numeric
-IDs, all timestamps are relative, and switch behavior is represented as
-aggregate histograms. The dataset contains no user, account, device, host,
-network, or geographic identifiers.
+The traces are derived from request and playback logs collected from a large-scale production short-video service. For each network trace, consecutive requests are preserved in temporal order to capture time-varying bandwidth and RTT. User-swipe traces are released as aggregate viewing-time distributions derived from production playback sessions.
 
-## Dataset summary
+Only anonymized experiment inputs are published. All timestamps are relative, IDs are arbitrary, and no user, device, network, geographic, or source-video identifiers are included.
 
-| Input | Count | Duration |
+## Dataset
+
+| Input | Count | Range |
 | --- | ---: | ---: |
 | Wi-Fi paths | 56 | 120.569–234.984 s |
 | Cellular paths | 33 | 120.679–234.585 s |
-| All network paths | 89 | 120.569–234.984 s |
-| Switch histograms | 100 | 10.169–29.967 s video duration |
-
-Path IDs are unique only within one access type. The published bundle contains
-individual path traces and does not encode source identifiers or Wi-Fi/cellular
-pair mappings.
-
-## Repository layout
+| Network paths | 89 | 120.569–234.984 s |
+| User-swipe distributions | 100 | 10.169–29.967 s video duration |
 
 ```text
 trace_set/
 ├── wifi/<id>.{down,up,rtt}
 ├── cellular/<id>.{down,up,rtt}
 └── switch_trace/video_<id>.txt
-figures/
-├── bbb_trace_bandwidth_cdf.{pdf,png}
-├── bbb_trace_rtt_mean_cdf.{pdf,png}
-├── bbb_trace_rtt_variation_cdf.{pdf,png}
-├── video_duration_hist.{pdf,png}
-├── total_views_hist.{pdf,png}
-└── watch_duration_hist.{pdf,png}
 ```
 
-The network paths, RTT series, and 100 switch histograms form one complete input
-bundle.
+Path IDs are unique only within each access type. The public release does not contain Wi-Fi/cellular pairing information.
 
-## Network traces
+## Network Traces
 
-Every anonymous path ID has three files with the same stem:
+Each path contains:
 
-- `.down`: downlink packet-delivery timestamps in milliseconds;
-- `.up`: uplink packet-delivery timestamps in milliseconds;
-- `.rtt`: time-varying round-trip time in milliseconds.
+- `<id>.down`: downlink packet-delivery trace;
+- `<id>.up`: uplink packet-delivery trace;
+- `<id>.rtt`: time-varying RTT trace.
 
-The `.down` and `.up` files use the Mahimahi packet-trace representation: each
-line is the relative delivery time of one 1500-byte packet. Timestamps are
-nondecreasing, so multiple packets may share the same millisecond.
+The `.down` and `.up` files follow the Mahimahi packet-trace format: each line is the relative delivery timestamp, in milliseconds, of one 1500-byte packet.
 
 ```text
 43
@@ -61,12 +41,9 @@ nondecreasing, so multiple packets may share the same millisecond.
 171
 ```
 
-In the published dataset, each `.up` file is byte-for-byte identical to its
-companion `.down` file. Uplink capacity is therefore mirrored from downlink,
-not independently measured. Experiments that require asymmetric uplink
-capacity should derive a separate uplink trace and document that transformation.
+In the released dataset, `.up` is identical to the corresponding `.down`; uplink capacity is therefore mirrored rather than independently measured.
 
-RTT files use the following `rtt-trace-v1` format:
+RTT traces use:
 
 ```text
 rtt-trace-v1
@@ -76,14 +53,11 @@ loop_ms 127804
 2000 269
 ```
 
-The header identifies the format, `loop_ms` declares the trace loop period, and
-each remaining row is `<relative_timestamp_ms> <rtt_ms>`.
+where each sample is `<relative_timestamp_ms> <rtt_ms>` and `loop_ms` specifies the replay period.
 
-## Switch histograms
+## User-Swipe Traces
 
-Each `switch_trace/video_<id>.txt` file describes the aggregate viewing-time
-distribution of one anonymized video. The first line is the video duration in
-seconds. Every remaining row is `<viewing_time_seconds> <observation_count>`.
+Each `switch_trace/video_<id>.txt` contains the empirical viewing-time distribution of one anonymized video:
 
 ```text
 22.987
@@ -92,68 +66,32 @@ seconds. Every remaining row is `<viewing_time_seconds> <observation_count>`.
 0.003 6
 ```
 
-These files contain aggregate counts only; raw event records and mappings to
-source videos are not included.
+The first line is the video duration in seconds. Each remaining row is:
 
-## Bundle composition
+```text
+<viewing_time_seconds> <observation_count>
+```
 
-The published bundle is the original 89-path corpus, repackaged into a
-consistent triplet for every anonymous Wi-Fi or cellular path. It contains only
-relative packet timestamps, relative RTT samples, and aggregate switch
-histograms. Raw collection events and source metadata are not included.
+The 100 released distributions contain 10,222,512 aggregate viewing observations. Raw playback events and mappings to source videos are not released.
 
-## Trace distribution analysis
-
-The six aggregate figures below summarize network conditions and user-switch
-behavior without exposing source records. Click any preview to open its vector
-PDF.
-
-### Network conditions
+## Trace Characteristics
 
 <p align="center">
-  <a href="figures/bbb_trace_bandwidth_cdf.pdf"><img src="figures/bbb_trace_bandwidth_cdf.png" alt="Path-bandwidth CDF" width="32%"></a>
-  <a href="figures/bbb_trace_rtt_mean_cdf.pdf"><img src="figures/bbb_trace_rtt_mean_cdf.png" alt="Average-RTT CDF" width="32%"></a>
-  <a href="figures/bbb_trace_rtt_variation_cdf.pdf"><img src="figures/bbb_trace_rtt_variation_cdf.png" alt="RTT-variation CDF" width="32%"></a>
+  <a href="figures/bbb_trace_bandwidth_cdf.pdf"><img src="figures/bbb_trace_bandwidth_cdf.png" width="32%"></a>
+  <a href="figures/bbb_trace_rtt_mean_cdf.pdf"><img src="figures/bbb_trace_rtt_mean_cdf.png" width="32%"></a>
+  <a href="figures/bbb_trace_rtt_variation_cdf.pdf"><img src="figures/bbb_trace_rtt_variation_cdf.png" width="32%"></a>
 </p>
 
-Cellular paths are concentrated at lower average bandwidth than Wi-Fi paths.
-Combining the two access types shifts the aggregate distribution substantially
-to the right. Under the pairing and filtering used for this analysis, the
-stronger individual path exceeds the 4.3 Mbps maximum-bitrate reference in
-36.0% of analyzed cases; aggregating both paths raises that fraction to 62.9%.
-Wi-Fi and cellular cover broadly similar average-RTT ranges, but Wi-Fi has a
-substantially longer RTT-variation tail. Together, the plots expose
-heterogeneity across paths and over time that an adaptive multi-path scheduler
-must handle.
-
-### User-switch distributions
+The network traces capture substantial heterogeneity across Wi-Fi and cellular paths in both bandwidth and time-varying RTT.
 
 <p align="center">
-  <a href="figures/video_duration_hist.pdf"><img src="figures/video_duration_hist.png" alt="Video-duration distribution" width="32%"></a>
-  <a href="figures/total_views_hist.pdf"><img src="figures/total_views_hist.png" alt="Total-views distribution" width="32%"></a>
-  <a href="figures/watch_duration_hist.pdf"><img src="figures/watch_duration_hist.png" alt="Viewing-time distribution" width="32%"></a>
+  <a href="figures/video_duration_hist.pdf"><img src="figures/video_duration_hist.png" width="32%"></a>
+  <a href="figures/total_views_hist.pdf"><img src="figures/total_views_hist.png" width="32%"></a>
+  <a href="figures/watch_duration_hist.pdf"><img src="figures/watch_duration_hist.png" width="32%"></a>
 </p>
 
-The source videos are concentrated between 15 and 30 seconds, while the 100
-released histograms span 10.169–29.967 seconds. Popularity is strongly
-heavy-tailed across videos. The released histograms contain 10,222,512 aggregate
-viewing observations, ranging from 42,155 to 764,697 observations per video.
-Viewing time is concentrated in the first few seconds with a long right tail;
-the per-video mean viewing time ranges from 1.559 to 9.952 seconds. This
-cross-video heterogeneity captures materially different swipe-away behavior
-despite broadly similar nominal video durations.
+The swipe traces exhibit heavy-tailed video popularity and substantial variation in viewing time across videos, capturing heterogeneous swipe-away behavior in short-video streaming.
 
-## Privacy and publication scope
+## Privacy
 
-The published tree is intentionally limited to the numeric experiment inputs
-described above. In particular, it excludes:
-
-- raw request or per-user event logs;
-- source-video names and media files;
-- collection locations and wall-clock timestamps;
-- account, device, IP, MAC, SSID, host, and machine-path metadata;
-- figures other than the six aggregate distributions documented above;
-- generated summaries, caches, and per-request exports.
-
-The numeric IDs are arbitrary labels and provide no mapping back to a person,
-device, video title, collection site, or source record.
+The release contains only relative packet timestamps, RTT samples, and aggregate viewing-time histograms. Raw request/playback logs, wall-clock timestamps, user or device identifiers, network identifiers, collection locations, source-video metadata, and mappings to original records are not included.
