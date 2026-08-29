@@ -41,7 +41,7 @@ The `.down` and `.up` files follow the Mahimahi packet-trace format: each line i
 171
 ```
 
-In the released dataset, `.up` is identical to the corresponding `.down`; uplink capacity is therefore mirrored rather than independently measured.
+The cellular `.up` files contain independent uplink packet traces and preserve cellular uplink/downlink asymmetry. For Wi-Fi, each `.up` file is identical to its corresponding `.down`, so Wi-Fi uplink capacity is mirrored rather than independently measured.
 
 RTT traces use:
 
