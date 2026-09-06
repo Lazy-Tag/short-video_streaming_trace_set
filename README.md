@@ -1,6 +1,6 @@
-# Amphi Trace Set
+# Short-Video Streaming Trace Set
 
-Amphi Trace Set provides anonymized network-condition and user-swipe traces for reproducible evaluation of short-video streaming over Wi-Fi and cellular networks.
+Short-Video Streaming Trace Set provides anonymized network-condition and user-swipe traces for reproducible evaluation of short-video streaming over Wi-Fi and cellular networks.
 
 The traces are derived from request and playback logs collected from a large-scale production short-video service. For each network trace, consecutive requests are preserved in temporal order to capture time-varying bandwidth and RTT. User-swipe traces are released as aggregate viewing-time distributions derived from production playback sessions.
 
